@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="業務・組織・人材を診断し、AX推進のロードマップを出す診断の試作。">
+<title>AX推進診断（組織版）プロトタイプ</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="shell">
+  <header class="side">
+    <a class="brand" href="#/">AX推進診断<span>組織版・試作</span></a>
+    <nav id="nav" aria-label="メニュー"></nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<noscript><p style="padding:24px">この診断ツールは JavaScript を使います。ブラウザの設定で有効にしてください。</p></noscript>
+
+<script src="js/data/meta.js"></script>
+<script src="js/data/questions.js"></script>
+<script src="js/data/sample.js"></script>
+<script src="js/data/docs.js"></script>
+<script src="js/data/sample-answers.js"></script>
+<script src="js/data/sample-analysis.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/store.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/views-home.js"></script>
+<script src="js/views-answer.js"></script>
+<script src="js/views-sample.js"></script>
+<script src="js/views-mine.js"></script>
+<script src="js/views-misc.js"></script>
+<script src="js/app.js"></script>
+<script>
+// 自分のPCで開いたときだけ、private/ にある実名入りのデータに差し替える。
+// 公開版（GitHub Pages）には private/ を置いていないので、一般名のまま表示される。
+(function () {
+  var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var files = local && !/[?&]public=1/.test(location.search) ? ["private/sample.js", "private/docs.js", "private/meta.js"] : [];
+  var left = files.length;
+  if (!left) return window.AX.start();
+  files.forEach(function (src) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = s.onerror = function () { if (--left === 0) window.AX.start(); };
+    document.head.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>

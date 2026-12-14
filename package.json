@@ -1,0 +1,18 @@
+{
+  "name": "ax-shindan",
+  "version": "0.3.0",
+  "private": true,
+  "description": "AX推進診断（組織版）プロトタイプ",
+  "scripts": {
+    "test": "node tests/engine.test.mjs && node tests/analysis.test.mjs",
+    "serve": "node tools/serve.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "esbuild src/claude-client.ts --bundle --format=iife --global-name=AXClaude --target=es2020 --minify --legal-comments=none --outfile=js/vendor/claude-client.js"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}
